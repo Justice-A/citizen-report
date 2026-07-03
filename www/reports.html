@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="Content-Security-Policy" content="
+        default-src 'self' data: https://ssl.gstatic.com;
+        connect-src 'self' https://public-api.wordpress.com https://*.wordpress.com https://*.wordpress.org;
+        script-src 'self' 'unsafe-inline' 'unsafe-eval';
+        style-src 'self' 'unsafe-inline';
+        img-src 'self' data:;
+        ">
+        <meta name="format-detection" content="telephone=no">
+        <meta name="msapplication-tap-highlight" content="no">
+        <meta name="viewport" content="initial-scale=1, width=device-width, viewport-fit=cover">
+        <meta name="color-scheme" content="light dark">
+        <link rel="stylesheet" href="css/index.css">
+        <title>Incident Reports</title>
+    </head>
+    <body>
+        <div class="container">
+            <div class="topbar">
+                <div>
+                    <h1>Incident Reports</h1>
+                    <div id="connectedUser" class="status-text"></div>
+                </div>
+                <button id="backBtn" class="btn-secondary btn-sm">Back</button>
+            </div>
+            <div class="card card-soft">
+                <div class="filter-row">
+                    <select id="reportCategoryFilter">
+                        <option value="All">All Categories</option>
+                    </select>
+                    <button id="toggleMineBtn" class="btn-secondary btn-sm">Show My Reports</button>
+                </div>
+
+            </div>
+            <div class="card">
+                <h2>Latest reports</h2>
+                <div id="reports"></div>
+            </div>
+        </div>
+
+        <script src="js/config.js"></script>
+        <script src="js/app.js"></script>
+        <script src="js/reports.js"></script>
+    </body>
+</html>

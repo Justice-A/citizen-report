@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="Content-Security-Policy" content="
+        default-src 'self' data: https://ssl.gstatic.com;
+        connect-src 'self' https://public-api.wordpress.com https://*.wordpress.com https://*.wordpress.org;
+        script-src 'self' 'unsafe-inline' 'unsafe-eval';
+        style-src 'self' 'unsafe-inline';
+        img-src 'self' data:;
+        ">
+        <meta name="format-detection" content="telephone=no">
+        <meta name="msapplication-tap-highlight" content="no">
+        <meta name="viewport" content="initial-scale=1, width=device-width, viewport-fit=cover">
+        <meta name="color-scheme" content="light dark">
+        <link rel="stylesheet" href="css/index.css">
+        <title>Citizen Report</title>
+    </head>
+    <body>
+        <div class="container">
+            <div id="loginView" class="view">
+                <h1>Citizen Report</h1>
+                <p>Login or register to submit incidents and view your reports.</p>
+                <div class="card">
+                    <h3>User Login</h3>
+                    <input id="email" type="email" placeholder="Email or username">
+                    <input id="password" type="password" placeholder="Password">
+                    <button id="loginBtn" type="button" class="btn-primary" onclick="loginUser()">Login</button>
+                    <button id="registerBtn" type="button" class="btn-secondary" onclick="registerUser()">Create account</button>
+                    <div id="loginStatus" class="status-text"></div>
+                </div>
+                <div class="card card-soft">
+                    <h3>How it works</h3>
+                    <ul>
+                        <li>Users sign in to the app with an email and password saved locally.</li>
+                        <li>Incidents are saved in this app and are visible immediately.</li>
+                        <li>You can browse all reports or only the ones you submitted.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div id="appView" class="view hidden">
+                <div class="topbar">
+                    <h1>Incident Reporter</h1>
+                </div>
+                <div class="card card-soft user-bar">
+                    <div id="connectedSite" class="status-text"></div>
+                    <button id="disconnectBtn" class="btn-secondary btn-sm logout-inline">Logout</button>
+                </div>
+
+                <div class="card">
+                    <h2>Submit a new incident</h2>
+                    <input id="title" type="text" placeholder="Incident Title">
+                    <textarea id="content" placeholder="Describe the incident"></textarea>
+                    <select id="category">
+                        <option value="Accident">Accident</option>
+                        <option value="Fighting">Fighting</option>
+                        <option value="Rioting">Rioting</option>
+                        <option value="Other">Other</option>
+                    </select>
+                    <input id="categoryOther" type="text" placeholder="Specify other incident type" class="hidden">
+                    <div class="row-gap">
+                        <button id="takePhotoBtn" class="btn-secondary">Take or Choose Photo</button>
+                        <input id="photo" type="file" accept="image/*" capture="environment" class="hidden">
+                        <div id="photoStatus" class="status-text hint">No photo selected.</div>
+                    </div>
+                    <button id="getLocationBtn" class="btn-secondary">Get Location</button>
+                    <div id="coords" class="status-text"></div>
+                    <button id="submitBtn" class="btn-primary">Submit Report</button>
+                    <div id="submitStatus" class="status-text hint"></div>
+                </div>
+
+                <div class="card card-soft">
+                    <button id="openReportsBtn" class="btn-secondary">View Incident Reports</button>
+                </div>
+            </div>
+        </div>
+
+        <script src="js/config.js"></script>
+        <script src="js/app.js"></script>
+        <script src="js/index.js"></script>
+    </body>
+    
+</html>
